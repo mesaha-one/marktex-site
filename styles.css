@@ -282,21 +282,17 @@ html[lang="ar"] .cv-line mark{padding:0 3px}
 .parse-label{opacity:.7}
 .ba-note{margin:10px 2px 0;font-size:.8rem;color:var(--muted)}
 
-/* pricing */
+/* packages */
 .plans{display:grid;gap:14px;margin-top:30px}
 .plan{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column}
 .plan-featured{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 24px 50px -28px rgba(10,21,38,.6)}
 .plan-featured .plan-desc,.plan-featured .plan-list li{color:rgba(255,255,255,.72)}
 .plan-featured .plan-list li::before{background:var(--accent)}
-.plan-featured .cur{color:rgba(255,255,255,.5)}
 .plan-badge{
   position:absolute;top:-11px;inset-inline-start:24px;background:var(--accent);color:var(--ink);
   font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.32em .7em;border-radius:999px;
 }
 .plan-desc{margin:0 0 14px;color:var(--muted);font-size:.88rem}
-.price{margin:0 0 18px;display:flex;align-items:baseline;gap:.4em;font-weight:800;font-size:2rem;letter-spacing:-.03em}
-.price .ph{font-size:.6em;padding:.06em .34em;vertical-align:.08em}
-.price .cur{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
 .plan-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:.88rem}
 .plan-list li{position:relative;padding-inline-start:20px;color:#37425A}
 .plan-list li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
