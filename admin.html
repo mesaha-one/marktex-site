@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة الوظائف — ماركتكس</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A1526">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1526'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%23E9B44C' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-body{background:var(--paper)}
+.admin-top{background:var(--ink);color:#fff;padding:14px 0}
+.admin-top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.admin-top .brand{color:#fff;text-decoration:none}
+.admin-top .tag{
+  font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;padding:.25em .7em;
+}
+.admin-top .spacer{margin-inline-start:auto}
+.admin-top a.link{color:rgba(255,255,255,.8);font-size:.86rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px}
+.admin-top a.link:hover{color:#fff}
+
+.admin-main{padding:26px 0 70px;max-width:900px}
+.admin-main h1{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:6px 0 4px}
+.admin-main .intro{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+
+.panel{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:20px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.panel h2{font-size:1.05rem;margin:0 0 4px;display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.panel .hint{color:var(--muted);font-size:.86rem;margin:0 0 16px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+.pill{font-size:.72rem;font-weight:700;border-radius:999px;padding:.28em .7em;border:1px solid transparent;letter-spacing:.02em}
+.pill--ok{background:rgba(30,142,98,.1);color:#17734f;border-color:rgba(30,142,98,.35)}
+.pill--off{background:rgba(180,70,58,.08);color:#9c3a30;border-color:rgba(180,70,58,.3)}
+.pill--wait{background:rgba(233,180,76,.16);color:#8a6512;border-color:rgba(233,180,76,.45)}
+
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:.86rem;font-weight:650}
+.field .req{color:var(--bad);font-weight:700}
+.field input,.field textarea,.field select{
+  font:inherit;font-size:.94rem;color:var(--text);background:var(--white);
+  border:1.5px solid var(--line-2);border-radius:10px;padding:.62em .8em;width:100%;
+}
+.field input:focus,.field textarea:focus{outline:2px solid rgba(233,180,76,.55);outline-offset:1px;border-color:var(--accent)}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field .note{color:var(--muted);font-size:.78rem;margin:0}
+.field .err{color:var(--bad);font-size:.8rem;margin:0;font-weight:600}
+.field-row{display:grid;gap:14px}
+@media (min-width:640px){.field-row{grid-template-columns:1fr 1fr}}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.btn-danger{background:transparent;color:var(--bad);border-color:rgba(180,70,58,.45)}
+.btn-danger:hover{background:rgba(180,70,58,.08);border-color:var(--bad)}
+.btn-sm{padding:.6em 1em;font-size:.88rem}
+.btn[disabled]{opacity:.55;cursor:progress}
+
+.msg{
+  border-radius:12px;padding:12px 14px;font-size:.9rem;margin:0 0 16px;
+  border:1px solid transparent;line-height:1.5;
+}
+.msg--ok{background:rgba(30,142,98,.08);border-color:rgba(30,142,98,.35);color:#146a48}
+.msg--bad{background:rgba(180,70,58,.07);border-color:rgba(180,70,58,.35);color:#8f3429}
+.msg--info{background:rgba(10,21,38,.05);border-color:rgba(10,21,38,.14);color:var(--text)}
+.msg a{color:inherit;font-weight:700}
+
+.admin-list{display:grid;gap:12px;margin-top:6px}
+.admin-item{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--paper);
+  display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;
+}
+.admin-item__main{min-width:0}
+.admin-item h3{margin:0 0 4px;font-size:1rem}
+.admin-item .meta{color:var(--muted);font-size:.83rem;margin:0}
+.admin-item .actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-empty{color:var(--muted);font-size:.9rem;margin:0;padding:10px 0}
+
+.steps{color:var(--muted);font-size:.85rem;margin:0;padding-inline-start:1.15em}
+.steps li{margin-bottom:6px}
+details summary{cursor:pointer;font-size:.88rem;font-weight:650;margin-top:6px}
+details .inner{margin-top:10px;font-size:.86rem;color:var(--muted);line-height:1.6}
+code{font-family:var(--mono);font-size:.85em;background:rgba(10,21,38,.06);padding:.15em .35em;border-radius:5px;word-break:break-all}
+</style>
+</head>
+<body class="admin-body">
+
+<header class="admin-top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">Marktex</span></a>
+    <span class="tag">لوحة الإدارة</span>
+    <span class="spacer"></span>
+    <a class="link" href="jobs.html" target="_blank" rel="noopener">صفحة الوظائف العامة ↗</a>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+  <h1>إدارة الوظائف</h1>
+  <p class="intro">الصفحة دي خاصة بيك ومش مربوطة بالموقع العام. من هنا تضيف وتعدّل وتمسح الوظائف اللي بتظهر على صفحة «الوظائف المتاحة في السعودية».</p>
+
+  <!-- ================= 1) التوكن ================= -->
+  <section class="panel" id="authPanel">
+    <div class="panel-head">
+      <div>
+        <h2>١. التوكن <span class="pill pill--off" id="authPill">مش متوصل</span></h2>
+        <p class="hint">عشان الصفحة تقدر تكتب في ملف الوظائف على GitHub، محتاجة توكن خاص بك. التوكن بيتخزن في المتصفح ده بس، وعمره ما بيتحفظ في الموقع نفسه.</p>
+      </div>
+    </div>
+
+    <div id="authMsg" class="msg msg--info" hidden></div>
+
+    <div id="tokenForm">
+      <div class="field">
+        <label for="tokenInput">الصق التوكن هنا</label>
+        <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" dir="ltr" placeholder="github_pat_...">
+        <p class="note">لو معندكش توكن لسه، اقرا الخطوات تحت.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="saveTokenBtn" type="button">حفظ واتصال</button>
+        <button class="btn btn-outline btn-sm" id="cancelTokenBtn" type="button" hidden>إلغاء</button>
+      </div>
+    </div>
+
+    <div id="tokenSaved" hidden>
+      <div class="btn-row">
+        <button class="btn btn-outline btn-sm" id="testBtn" type="button">اختبار الاتصال</button>
+        <button class="btn btn-outline btn-sm" id="changeTokenBtn" type="button">تغيير التوكن</button>
+        <button class="btn btn-danger btn-sm" id="logoutBtn" type="button">تسجيل الخروج / مسح التوكن</button>
+      </div>
+    </div>
+
+    <details>
+      <summary>إزاي أعمل التوكن؟ (مرة واحدة بس)</summary>
+      <div class="inner">
+        <ol class="steps">
+          <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>اسم التوكن: أي اسم، مثلاً <code>marktex-jobs</code>.</li>
+          <li>مدة الصلاحية: اختار <code>90 days</code> أو <code>Custom</code> — بعدها بيتوقف لوحده وده أأمن.</li>
+          <li>تحت <strong>Repository access</strong>: اختار <code>Only select repositories</code> ← <code>marktex-site</code>.</li>
+          <li>تحت <strong>Permissions</strong> ← <strong>Repository permissions</strong>: دوّر على <code>Contents</code> وحددها <code>Read and write</code>.</li>
+          <li>دوس <strong>Generate token</strong> وانسخ التوكن فورًا (بيظهر مرة واحدة بس).</li>
+          <li>ارجع هنا، الصقه في الخانة فوق، ودوس «حفظ واتصال».</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 2) الفورم ================= -->
+  <section class="panel" id="formPanel" hidden>
+    <h2 id="formTitle">٢. إضافة وظيفة جديدة</h2>
+    <p class="hint">الحقول اللي عليها <span class="req">*</span> مطلوبة. الحقول الإنجليزية اختيارية، وبتظهر للزائر لما يبدّل الموقع للإنجليزي.</p>
+
+    <div id="formMsg" class="msg" hidden></div>
+
+    <form id="jobForm" novalidate>
+      <div class="field">
+        <label for="f_title">المسمى الوظيفي <span class="req">*</span></label>
+        <input id="f_title" name="title" type="text" maxlength="120" placeholder="مثال: أخصائي تسويق رقمي">
+        <p class="err" id="e_title" hidden></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f_company">الشركة <span class="req">*</span></label>
+          <input id="f_company" name="company" type="text" maxlength="100" placeholder="اسم الشركة">
+          <p class="err" id="e_company" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f_city">المدينة <span class="req">*</span></label>
+          <input id="f_city" name="city" type="text" maxlength="80" placeholder="الرياض / جدة / الدمام">
+          <p class="err" id="e_city" hidden></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f_description">وصف مختصر <span class="req">*</span></label>
+        <textarea id="f_description" name="description" maxlength="1200" placeholder="الوظيفة بتعمل إيه، والدور في سطرين أو تلاتة."></textarea>
+        <p class="err" id="e_description" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="f_requirements">المتطلبات</label>
+        <textarea id="f_requirements" name="requirements" maxlength="1500" placeholder="كل متطلب في سطر لوحده&#10;خبرة سنتين في نفس المجال&#10;إنجليزي جيد"></textarea>
+        <p class="note">كل سطر بيظهر كنقطة في الصفحة.</p>
+      </div>
+
+      <div class="field">
+        <label for="f_apply">طريقة التقديم <span class="req">*</span></label>
+        <input id="f_apply" name="apply" type="text" maxlength="300" placeholder="لينك التقديم أو الإيميل، أو جملة زي: ابعت السيرة على واتساب">
+        <p class="err" id="e_apply" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="f_added">تاريخ الإضافة</label>
+        <input id="f_added" name="added" type="date">
+        <p class="note">بيتحط تلقائيًا بتاريخ النهاردة، وتقدر تغيّره.</p>
+      </div>
+
+      <details>
+        <summary>نسخة إنجليزية (اختياري)</summary>
+        <div class="inner">
+          <div class="field">
+            <label for="f_titleEn">Job title in English</label>
+            <input id="f_titleEn" name="titleEn" type="text" maxlength="120" dir="ltr">
+          </div>
+          <div class="field">
+            <label for="f_descriptionEn">Short description in English</label>
+            <textarea id="f_descriptionEn" name="descriptionEn" maxlength="1200" dir="ltr"></textarea>
+          </div>
+        </div>
+      </details>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="saveJobBtn" type="submit">نشر الوظيفة</button>
+        <button class="btn btn-outline" id="resetFormBtn" type="button">تفريغ الفورم</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= 3) القائمة ================= -->
+  <section class="panel" id="listPanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>٣. الوظائف المنشورة</h2>
+        <p class="hint" id="listCount"></p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="reloadBtn" type="button">تحديث</button>
+    </div>
+    <div id="listMsg" class="msg" hidden></div>
+    <div class="admin-list" id="adminList"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     إعدادات الريبو — لو غيّرت اسم المستخدم أو الريبو على GitHub،
+     عدّل السطرين دول بس.
+     ============================================================ */
+  var REPO = { owner: 'mesaha-one', repo: 'marktex-site', branch: 'main', path: 'data/jobs.json' };
+  var PUBLIC_PAGE = 'jobs.html';
+  var TOKEN_KEY = 'marktex-admin-token';
+
+  var API = 'https://api.github.com/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + REPO.path;
+  var API_REPO = 'https://api.github.com/repos/' + REPO.owner + '/' + REPO.repo;
+
+  var state = { token: '', jobs: [], sha: null, editingId: null, busy: false };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- base64 / utf-8 ---------- */
+  function b64encode(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64decode(b64) {
+    var bin = atob(String(b64 || '').replace(/\s/g, '')), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  /* ---------- messages ---------- */
+  function setMsg(node, kind, text, link) {
+    if (!node) return;
+    if (!text) { node.hidden = true; node.textContent = ''; return; }
+    node.className = 'msg msg--' + (kind || 'info');
+    node.textContent = text;
+    if (link) {
+      node.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.href = link.href; a.textContent = link.text;
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      node.appendChild(a);
+    }
+    node.hidden = false;
+  }
+
+  function explain(status, payload) {
+    var msg = payload && payload.message ? String(payload.message) : '';
+    if (status === 401) return 'التوكن مرفوض. اتأكد إنك نسخته كامل، وإنه لسه ما انتهاش، وإنه من نفس الحساب اللي عنده الريبو.';
+    if (status === 403) return 'التوكن مش عنده صلاحية الكتابة على الملف. ارجع للتوكن على GitHub واتأكد إن Contents = Read and write، وإن الريبو marktex-site متضاف في Only select repositories.';
+    if (status === 404) return 'مش لاقيين الريبو أو الملف. اتأكد إن التوكن متاح له على الريبو marktex-site، وإن اسم المستخدم في الإعدادات صح.';
+    if (status === 409) return 'الملف اتغير من مكان تاني في نفس اللحظة. دوس «تحديث» وجرب تحفظ تاني.';
+    if (status === 422) return 'GitHub رفض البيانات المرسلة. جرب تقصّر النص أو تشيل رموز غريبة وجرب تاني.';
+    if (status === 429) return 'بعتنالك طلبات كتير في وقت قصير. استنى دقيقة وجرب تاني.';
+    if (status >= 500) return 'GitHub نفسه واقع دلوقتي. استنى شوية وجرب تاني، ومفيش حاجة اتحفظت.';
+    return 'حصل خطأ غير متوقع (كود ' + status + ')' + (msg ? ': ' + msg : '') + '.';
+  }
+
+  /* ---------- token ---------- */
+  function loadToken() {
+    try { state.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { state.token = ''; }
+    return state.token;
+  }
+  function saveToken(t) {
+    state.token = t;
+    try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
+  }
+  function clearToken() {
+    state.token = '';
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+  function headers() {
+    return {
+      'Authorization': 'Bearer ' + state.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  /* ---------- api ---------- */
+  function apiGet() {
+    return fetch(API + '?ref=' + encodeURIComponent(REPO.branch) + '&_=' + Date.now(), {
+      method: 'GET', headers: headers(), cache: 'no-store'
+    }).then(function (res) {
+      return res.text().then(function (body) {
+        var data = {};
+        try { data = body ? JSON.parse(body) : {}; } catch (e) { data = {}; }
+        if (res.status === 404) return { status: 404, data: data };
+        if (!res.ok) throw { status: res.status, payload: data };
+        return { status: res.status, data: data };
+      });
+    });
+  }
+
+  function apiRepo() {
+    return fetch(API_REPO + '?_=' + Date.now(), { method: 'GET', headers: headers(), cache: 'no-store' })
+      .then(function (res) { return res.status; });
+  }
+
+  function apiPut(jobs, sha, message) {
+    var body = { message: message, content: b64encode(JSON.stringify(jobs, null, 2) + '\n'), branch: REPO.branch };
+    if (sha) body.sha = sha;
+    return fetch(API, { method: 'PUT', headers: headers(), body: JSON.stringify(body) })
+      .then(function (res) {
+        return res.text().then(function (t) {
+          var data = {};
+          try { data = t ? JSON.parse(t) : {}; } catch (e) { data = {}; }
+          if (!res.ok) throw { status: res.status, payload: data };
+          return data;
+        });
+      });
+  }
+
+  /* ---------- ui state ---------- */
+  function setAuth(on, note) {
+    $('#authPill').textContent = on ? 'متوصل' : 'مش متوصل';
+    $('#authPill').className = 'pill ' + (on ? 'pill--ok' : 'pill--off');
+    $('#tokenForm').hidden = on;
+    $('#tokenSaved').hidden = !on;
+    $('#formPanel').hidden = !on;
+    $('#listPanel').hidden = !on;
+    if (on && note) setMsg($('#authMsg'), 'ok', note);
+    if (!on) { $('#tokenInput').value = ''; }
+  }
+
+  function setBusy(b) {
+    state.busy = b;
+    ['saveTokenBtn', 'testBtn', 'logoutBtn', 'saveJobBtn', 'reloadBtn', 'changeTokenBtn'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) n.disabled = b;
+    });
+    if (!b) syncSaveLabel();
+  }
+
+  function syncSaveLabel() {
+    var btn = $('#saveJobBtn');
+    if (!btn) return;
+    btn.textContent = state.editingId ? 'حفظ التعديل' : 'نشر الوظيفة';
+    var t = $('#formTitle');
+    if (t) t.textContent = state.editingId ? '٢. تعديل وظيفة' : '٢. إضافة وظيفة جديدة';
+  }
+
+  /* ---------- data ---------- */
+  function normalise(data) {
+    var raw = Array.isArray(data) ? data : (data && Array.isArray(data.jobs) ? data.jobs : []);
+    return raw.filter(function (j) { return j && typeof j === 'object'; });
+  }
+  function sortJobs(list) {
+    return list.slice().sort(function (a, b) {
+      var da = String(a.added || ''), db = String(b.added || '');
+      if (da !== db) return da < db ? 1 : -1;
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    });
+  }
+
+  function loadJobs(silent) {
+    if (!state.token) { setAuth(false); return Promise.resolve(); }
+    if (!silent) setBusy(true);
+    return apiGet().then(function (out) {
+      if (out.status === 404) {
+        return apiRepo().then(function (status) {
+          if (status === 401) throw { status: 401, payload: {} };
+          if (status === 404) throw { status: 404, payload: {} };
+          state.jobs = []; state.sha = null;
+          setMsg($('#listMsg'), 'info', 'ملف الوظائف لسه مش موجود على الريبو. أول وظيفة تحفظها هتنشئ الملف لوحده.');
+          setAuth(true, 'الاتصال شغال. عدد الوظائف المنشورة: 0');
+          renderList();
+        });
+      } else {
+        var parsed = [];
+        try { parsed = JSON.parse(b64decode(out.data.content)); } catch (e) { throw { status: 0, payload: { message: 'الملف موجود بس مش JSON صالح' } }; }
+        state.jobs = sortJobs(normalise(parsed));
+        state.sha = out.data.sha || null;
+        setMsg($('#listMsg'), null);
+      }
+      setAuth(true, 'الاتصال شغال. عدد الوظائف المنشورة: ' + state.jobs.length);
+      renderList();
+    }).catch(function (err) {
+      if (err && err.status === 401) {
+        clearToken(); setAuth(false);
+        setMsg($('#authMsg'), 'bad', explain(401));
+      } else {
+        setMsg($('#authMsg'), 'bad', err && err.status ? explain(err.status, err.payload) : 'مش قادرين نوصل لـ GitHub. اتأكد إن النت شغال وجرب تاني.');
+      }
+    }).then(function () { setBusy(false); });
+  }
+
+  /* ---------- render list ---------- */
+  function adminCount(n) {
+    if (n === 1) return 'وظيفة واحدة';
+    if (n === 2) return 'وظيفتين';
+    if (n >= 3 && n <= 10) return n + ' وظائف';
+    return n + ' وظيفة';
+  }
+
+  function renderList() {
+    var box = $('#adminList');
+    box.textContent = '';
+    $('#listCount').textContent = state.jobs.length
+      ? ('عندك ' + adminCount(state.jobs.length) + ' منشورة، الأحدث فوق.')
+      : 'مفيش وظائف منشورة لحد الآن.';
+
+    if (!state.jobs.length) {
+      var p = document.createElement('p');
+      p.className = 'admin-empty';
+      p.textContent = 'أول ما تحفظ وظيفة من الفورم فوق هتظهر هنا، وهتظهر على الصفحة العامة بعد دقيقة تقريبًا.';
+      box.appendChild(p);
+      return;
+    }
+
+    state.jobs.forEach(function (job) {
+      var item = document.createElement('div');
+      item.className = 'admin-item';
+
+      var main = document.createElement('div');
+      main.className = 'admin-item__main';
+      var h3 = document.createElement('h3');
+      h3.textContent = job.title || '(بدون عنوان)';
+      var meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = [job.company, job.city, job.added ? ('أضيفت ' + job.added) : ''].filter(Boolean).join(' · ');
+      main.appendChild(h3); main.appendChild(meta);
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+      var edit = document.createElement('button');
+      edit.type = 'button'; edit.className = 'btn btn-outline btn-sm'; edit.textContent = 'تعديل';
+      edit.addEventListener('click', function () { startEdit(job); });
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn btn-danger btn-sm'; del.textContent = 'مسح';
+      del.addEventListener('click', function () { removeJob(job); });
+      actions.appendChild(edit); actions.appendChild(del);
+
+      item.appendChild(main); item.appendChild(actions);
+      box.appendChild(item);
+    });
+  }
+
+  /* ---------- form ---------- */
+  function today() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function clearErrors() {
+    ['title', 'company', 'city', 'description', 'apply'].forEach(function (k) {
+      var e = $('#e_' + k); if (e) { e.hidden = true; e.textContent = ''; }
+      var f = $('#f_' + k); if (f) f.removeAttribute('aria-invalid');
+    });
+    setMsg($('#formMsg'), null);
+  }
+
+  function showError(key, text) {
+    var e = $('#e_' + key);
+    if (e) { e.textContent = text; e.hidden = false; }
+    var f = $('#f_' + key);
+    if (f) f.setAttribute('aria-invalid', 'true');
+  }
+
+  function resetForm() {
+    state.editingId = null;
+    $('#jobForm').reset();
+    $('#f_added').value = today();
+    clearErrors();
+    syncSaveLabel();
+    var btn = $('#resetFormBtn');
+    if (btn) btn.textContent = 'تفريغ الفورم';
+  }
+
+  function startEdit(job) {
+    state.editingId = job.id || null;
+    $('#f_title').value = job.title || '';
+    $('#f_company').value = job.company || '';
+    $('#f_city').value = job.city || '';
+    $('#f_description').value = job.description || '';
+    $('#f_requirements').value = job.requirements || '';
+    $('#f_apply').value = job.apply || '';
+    $('#f_added').value = job.added || today();
+    $('#f_titleEn').value = job.titleEn || '';
+    $('#f_descriptionEn').value = job.descriptionEn || '';
+    clearErrors();
+    syncSaveLabel();
+    $('#resetFormBtn').textContent = 'إلغاء التعديل';
+    $('#formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function readForm() {
+    return {
+      title: $('#f_title').value.trim(),
+      company: $('#f_company').value.trim(),
+      city: $('#f_city').value.trim(),
+      description: $('#f_description').value.trim(),
+      requirements: $('#f_requirements').value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).join('\n'),
+      apply: $('#f_apply').value.trim(),
+      added: $('#f_added').value || today(),
+      titleEn: $('#f_titleEn').value.trim(),
+      descriptionEn: $('#f_descriptionEn').value.trim()
+    };
+  }
+
+  function validate(job) {
+    var ok = true;
+    if (!job.title) { showError('title', 'اكتب المسمى الوظيفي.'); ok = false; }
+    if (!job.company) { showError('company', 'اكتب اسم الشركة.'); ok = false; }
+    if (!job.city) { showError('city', 'اكتب المدينة.'); ok = false; }
+    if (!job.description) { showError('description', 'اكتب وصف مختصر للوظيفة.'); ok = false; }
+    if (!job.apply) { showError('apply', 'اكتب طريقة التقديم: لينك أو إيميل أو جملة واضحة.'); ok = false; }
+    return ok;
+  }
+
+  /* ---------- save / delete ---------- */
+  function saveJob(job) {
+    var existing = state.editingId
+      ? state.jobs.filter(function (j) { return j.id === state.editingId; })[0]
+      : null;
+
+    var record = {
+      id: existing ? existing.id : ('job-' + Date.now()),
+      title: job.title,
+      company: job.company,
+      city: job.city,
+      description: job.description,
+      requirements: job.requirements,
+      apply: job.apply,
+      added: job.added
+    };
+    if (job.titleEn) record.titleEn = job.titleEn;
+    if (job.descriptionEn) record.descriptionEn = job.descriptionEn;
+
+    var next = existing
+      ? state.jobs.map(function (j) { return j.id === existing.id ? record : j; })
+      : state.jobs.concat([record]);
+    next = sortJobs(next);
+
+    var message = (existing ? 'Update job: ' : 'Add job: ') + (job.title || 'untitled');
+
+    setBusy(true);
+    setMsg($('#formMsg'), 'info', 'بنحفظ على GitHub…');
+    return apiPut(next, state.sha, message).then(function (out) {
+      state.jobs = next;
+      state.sha = out && out.content ? out.content.sha : state.sha;
+      resetForm();
+      renderList();
+      setMsg($('#listMsg'), null);
+      setMsg($('#formMsg'), 'ok',
+        (existing ? 'التعديل اتحفظ ✓' : 'الوظيفة اتنشرت ✓') +
+        ' الصفحة العامة بتتحدث خلال دقيقة تقريبًا.',
+        { text: 'افتح الصفحة العامة', href: PUBLIC_PAGE });
+    }).catch(function (err) {
+      if (err && err.status === 401) {
+        clearToken(); setAuth(false);
+        setMsg($('#authMsg'), 'bad', explain(401));
+      } else {
+        setMsg($('#formMsg'), 'bad', err && err.status ? explain(err.status, err.payload) : 'مش قادرين نوصل لـ GitHub. اتأكد إن النت شغال وجرب تاني.');
+      }
+    }).then(function () { setBusy(false); });
+  }
+
+  function removeJob(job) {
+    var name = job.title || 'الوظيفة';
+    if (!window.confirm('متأكد إنك عايز تمسح «' + name + '»؟ المسح بيتنشر على الموقع على طول.')) return;
+    var next = state.jobs.filter(function (j) { return j.id !== job.id; });
+    setBusy(true);
+    setMsg($('#listMsg'), 'info', 'بنمسح…');
+    apiPut(next, state.sha, 'Delete job: ' + name).then(function (out) {
+      state.jobs = next;
+      state.sha = out && out.content ? out.content.sha : state.sha;
+      if (state.editingId === job.id) resetForm();
+      renderList();
+      setMsg($('#listMsg'), 'ok', 'الوظيفة اتمسحت ✓ الصفحة العامة بتتحدث خلال دقيقة تقريبًا.');
+    }).catch(function (err) {
+      setMsg($('#listMsg'), 'bad', err && err.status ? explain(err.status, err.payload) : 'مش قادرين نوصل لـ GitHub. جرب تاني.');
+    }).then(function () { setBusy(false); });
+  }
+
+  /* ---------- wiring ---------- */
+  $('#saveTokenBtn').addEventListener('click', function () {
+    var t = $('#tokenInput').value.trim();
+    if (!t) { setMsg($('#authMsg'), 'bad', 'الصق التوكن الأول.'); return; }
+    if (/\s/.test(t)) { setMsg($('#authMsg'), 'bad', 'التوكن فيه مسافة أو سطر جديد. انسخه من جديد من غير مسافات.'); return; }
+    if (!/^(github_pat_|ghp_|gho_|github_pat)/.test(t) && t.length < 20) {
+      setMsg($('#authMsg'), 'bad', 'الشكل ده مش شكل توكن GitHub. اتأكد إنك نسخت التوكن نفسه مش اسمه.');
+      return;
+    }
+    saveToken(t);
+    setAuth(true);
+    setMsg($('#authMsg'), 'info', 'بنجرب الاتصال…');
+    loadJobs(true).then(function () {
+      if (state.token) setMsg($('#authMsg'), 'ok', 'تمام، الاتصال شغال. دلوقتي تقدر تضيف وظائف.');
+    });
+  });
+
+  $('#tokenInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('#saveTokenBtn').click(); }
+  });
+
+  $('#testBtn').addEventListener('click', function () { loadJobs(); });
+
+  $('#changeTokenBtn').addEventListener('click', function () {
+    $('#tokenForm').hidden = false;
+    $('#tokenSaved').hidden = true;
+    $('#cancelTokenBtn').hidden = false;
+    $('#tokenInput').focus();
+  });
+
+  $('#cancelTokenBtn').addEventListener('click', function () {
+    if (state.token) { $('#tokenForm').hidden = true; $('#tokenSaved').hidden = false; }
+    $('#tokenInput').value = '';
+  });
+
+  $('#logoutBtn').addEventListener('click', function () {
+    if (!window.confirm('هيتم مسح التوكن من المتصفح ده. هتقدر ترجع تلصقه في أي وقت.')) return;
+    clearToken();
+    state.jobs = []; state.sha = null;
+    resetForm();
+    renderList();
+    setAuth(false);
+    setMsg($('#authMsg'), 'info', 'التوكن اتمسح من المتصفح. لو حبيت توقف التوكن نفسه، امسحه من إعدادات GitHub.');
+  });
+
+  $('#reloadBtn').addEventListener('click', function () { loadJobs(); });
+
+  $('#resetFormBtn').addEventListener('click', function () { resetForm(); });
+
+  $('#jobForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    clearErrors();
+    var job = readForm();
+    if (!validate(job)) {
+      setMsg($('#formMsg'), 'bad', 'في حقول ناقصة فوق. كمّلها وجرب تاني.');
+      return;
+    }
+    saveJob(job);
+  });
+
+  /* ---------- boot ---------- */
+  $('#f_added').value = today();
+  if (loadToken()) {
+    setAuth(true);
+    setMsg($('#authMsg'), 'info', 'بنجرب الاتصال بالتوكن المحفوظ…');
+    loadJobs(true).then(function () {
+      if (state.token) setMsg($('#authMsg'), 'ok', 'الاتصال شغال.');
+    });
+  } else {
+    setAuth(false);
+  }
+  syncSaveLabel();
+})();
+</script>
+</body>
+</html>
