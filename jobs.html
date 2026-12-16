@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوظائف المتاحة في السعودية — ماركتكس</title>
+<meta name="description" content="وظائف متاحة في السعودية: المسمى الوظيفي، الشركة، المدينة، المتطلبات، وطريقة التقديم. بننشر الوظائف الجديدة أول بأول.">
+<meta name="theme-color" content="#0A1526">
+<meta property="og:title" content="الوظائف المتاحة في السعودية — ماركتكس">
+<meta property="og:description" content="وظائف متاحة في السعودية: المسمى الوظيفي، الشركة، المدينة، المتطلبات، وطريقة التقديم.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1526'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='34' font-weight='700' fill='%23E9B44C' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---------- jobs page ---------- */
+.jobs-hero{
+  background:
+    radial-gradient(900px 420px at 84% -20%,rgba(233,180,76,.18),transparent 62%),
+    radial-gradient(700px 380px at 4% 0%,rgba(60,110,190,.20),transparent 60%),
+    var(--ink);
+  color:#fff;padding:40px 0 44px;
+}
+.jobs-hero h1{font-size:clamp(1.75rem,5.2vw,2.85rem);margin-bottom:.4em;max-width:22ch}
+.jobs-hero .lede{color:rgba(255,255,255,.78);max-width:60ch;margin:0;font-size:1.02rem}
+.jobs-hero .badge{margin-bottom:16px}
+
+.jobs-section{padding:40px 0 24px}
+.jobs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:20px}
+.jobs-head h2{font-size:1.15rem;margin:0}
+.jobs-count{margin:0;color:var(--muted);font-size:.9rem}
+
+.jobs-list{display:grid;gap:16px;max-width:860px}
+.job-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:22px 22px 20px;box-shadow:var(--shadow);
+}
+.job-card__top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.job-card h3{margin:0;font-size:1.16rem}
+.job-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;color:var(--muted);font-size:.88rem}
+.job-meta span{display:inline-flex;align-items:center;gap:.4em}
+.job-meta .dot{color:var(--line-2)}
+.job-desc{margin:0 0 14px;color:var(--text)}
+.job-block{margin:0 0 14px}
+.job-block h4{
+  margin:0 0 6px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;
+}
+.job-reqs{margin:0;padding-inline-start:1.1em;color:var(--text)}
+.job-reqs li{margin-bottom:4px}
+.job-apply{
+  display:inline-flex;align-items:center;gap:.45em;margin-top:4px;
+  padding:.7em 1.1em;border-radius:999px;background:var(--accent);color:var(--ink);
+  font-weight:650;font-size:.92rem;text-decoration:none;border:1.5px solid var(--accent);
+}
+.job-apply:hover{background:#f2c266;border-color:#f2c266}
+.job-apply--plain{background:transparent;border-color:var(--line-2);color:var(--text)}
+.job-apply--plain:hover{background:var(--paper);border-color:var(--line-2)}
+.job-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.job-date{margin:0;color:var(--muted);font-size:.82rem}
+
+.jobs-state{
+  background:var(--white);border:1px dashed var(--line-2);border-radius:var(--radius-lg);
+  padding:34px 22px;text-align:center;max-width:860px;
+}
+.jobs-state h3{margin:0 0 8px;font-size:1.1rem}
+.jobs-state p{margin:0 auto 18px;color:var(--muted);max-width:48ch}
+.jobs-state .btn{margin:0 4px}
+.jobs-skeleton{display:grid;gap:16px;max-width:860px}
+.jobs-skeleton div{height:120px;border-radius:var(--radius-lg);background:linear-gradient(90deg,#EFEBE2,#F7F4EE,#EFEBE2);background-size:200% 100%;animation:jobsshine 1.4s ease-in-out infinite}
+@keyframes jobsshine{0%{background-position:0% 0}100%{background-position:-200% 0}}
+
+.jobs-cta{
+  background:var(--ink);color:#fff;border-radius:var(--radius-lg);
+  padding:26px 22px;margin:34px 0 56px;display:flex;flex-wrap:wrap;gap:16px;
+  align-items:center;justify-content:space-between;max-width:860px;
+}
+.jobs-cta p{margin:0;max-width:46ch;color:rgba(255,255,255,.8)}
+.jobs-cta strong{color:#fff}
+.jobs-cta .btn{flex:0 0 auto}
+
+.nav a[aria-current="page"]{color:#fff}
+
+@media (min-width:760px){
+  .jobs-hero{padding:56px 0 60px}
+  .jobs-section{padding:52px 0 30px}
+  .job-card{padding:26px 28px 24px}
+  .jobs-cta{padding:30px 32px}
+}
+@media (prefers-reduced-motion:reduce){
+  .jobs-skeleton div{animation:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">Marktex</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html#service" data-i18n="nav.service">الخدمة</a>
+      <a href="index.html#how" data-i18n="nav.how">كيف نعمل</a>
+      <a href="index.html#pricing" data-i18n="nav.pricing">الباقات</a>
+      <a href="jobs.html" aria-current="page" data-i18n="nav.jobs">الوظائف</a>
+      <a href="index.html#faq" data-i18n="nav.faq">أسئلة شائعة</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="lt-en">العربية</span><span class="lt-ar">English</span>
+      </button>
+      <a class="btn btn-sm btn-primary" href="index.html#request" data-i18n="nav.cta">افحص سيرتك مجانًا</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="jobs-hero">
+  <div class="wrap">
+    <p class="badge" data-i18n="jobs.badge">وظائف مفتوحة · السعودية</p>
+    <h1 data-i18n="jobs.title">الوظائف المتاحة في السعودية</h1>
+    <p class="lede" data-i18n="jobs.sub">كل وظيفة بننشرها هنا فيها المسمى والشركة والمدينة والمتطلبات وطريقة التقديم، عشان تتقدم وانت عارف انت بتقدم على إيه. الوظائف مرتبة من الأحدث للأقدم.</p>
+  </div>
+</section>
+
+<section class="jobs-section">
+  <div class="wrap">
+    <div class="jobs-head">
+      <h2 data-i18n="jobs.head">الوظائف المنشورة</h2>
+      <p class="jobs-count" id="jobsCount" aria-live="polite"></p>
+    </div>
+
+    <div class="jobs-skeleton" id="jobsSkeleton" aria-hidden="true">
+      <div></div><div></div>
+    </div>
+
+    <div class="jobs-list" id="jobsList" aria-live="polite"></div>
+
+    <div class="jobs-state" id="jobsEmpty" hidden>
+      <h3 data-i18n="jobs.emptyTitle">مفيش وظائف متاحة دلوقتي</h3>
+      <p data-i18n="jobs.emptyBody">بننشر الوظائف هنا أول ما توصلنا. ابعت سيرتك على واتساب وهنكلمك أول ما تنزل وظيفة مناسبة لمجالك.</p>
+      <a class="btn btn-primary" id="emptyWa" href="#" data-i18n="jobs.emptyCta">ابعت سيرتك على واتساب</a>
+    </div>
+
+    <div class="jobs-state" id="jobsError" hidden>
+      <h3 data-i18n="jobs.errorTitle">مش قادرين نحمّل الوظائف دلوقتي</h3>
+      <p data-i18n="jobs.errorBody">يا إما النت قطع عندك، يا إما الصفحة بتحمّل. جرّب تحديث الصفحة، ولو المشكلة كملت كلمنا على واتساب.</p>
+      <button class="btn btn-outline" id="retryBtn" type="button" data-i18n="jobs.retry">جرّب تاني</button>
+    </div>
+
+    <div class="jobs-cta">
+      <p data-i18n="jobs.ctaText"><strong>بتدور على وظيفة في السعودية؟</strong> عدّل سيرتك عشان تعدّي أنظمة التتبع قبل ما تتقدم، وخلي أول خطوة صح.</p>
+      <a class="btn btn-primary" id="ctaWa" href="#" data-i18n="jobs.ctaBtn">افحص سيرتك مجانًا</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">Marktex</span></a>
+      <p data-i18n="foot.tag">تعديل سير ذاتية متوافق مع أنظمة التتبع، لسوق الخليج.</p>
+    </div>
+    <nav class="foot-col">
+      <h4 data-i18n="foot.service">الخدمة</h4>
+      <a href="index.html#service" data-i18n="nav.service">الخدمة</a>
+      <a href="index.html#how" data-i18n="nav.how">كيف نعمل</a>
+      <a href="index.html#pricing" data-i18n="nav.pricing">الباقات</a>
+      <a href="jobs.html" data-i18n="nav.jobs">الوظائف</a>
+      <a href="index.html#faq" data-i18n="nav.faq">أسئلة شائعة</a>
+    </nav>
+    <div class="foot-col">
+      <h4 data-i18n="foot.contact">تواصل</h4>
+      <a id="footWa" href="#" data-i18n="foot.wa">واتساب</a>
+    </div>
+    <div class="foot-col">
+      <h4 data-i18n="foot.legal">بيانات</h4>
+      <p data-i18n="foot.disclaimerShort">ماركتكس خدمة تعديل سير ذاتية مستقلة، ومش شركة توظيف.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p data-i18n="foot.disclaimer">ماركتكس خدمة تعديل سير ذاتية مستقلة. إحنا مش شركة توظيف، ومش بنقدّم طلبات باسمك، ومش بنوعد بمقابلة أو عرض عمل.</p>
+    <p data-i18n="foot.rights">© 2026 ماركتكس. كل الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var LS_LANG = 'marktex-lang';
+  var AR_TITLE = document.title;
+  var AR_DESC = (document.querySelector('meta[name="description"]') || {}).content || '';
+  var lang = 'ar';
+  try { lang = localStorage.getItem(LS_LANG) || 'ar'; } catch (e) {}
+
+  var EN = {
+    'meta.title': 'Jobs in Saudi Arabia — Marktex',
+    'meta.desc': 'Open jobs in Saudi Arabia: job title, company, city, requirements and how to apply. New roles are posted here as they come in.',
+    'nav.service': 'Service',
+    'nav.how': 'How it works',
+    'nav.pricing': 'Packages',
+    'nav.jobs': 'Jobs',
+    'nav.faq': 'FAQ',
+    'nav.cta': 'Get a free CV check',
+    'jobs.badge': 'Open roles · Saudi Arabia',
+    'jobs.title': 'Jobs open in Saudi Arabia',
+    'jobs.sub': 'Every job here lists the title, company, city, requirements and how to apply, so you know exactly what you are applying for. Newest first.',
+    'jobs.head': 'Posted jobs',
+    'jobs.emptyTitle': 'No open jobs right now',
+    'jobs.emptyBody': 'We post jobs here as soon as they reach us. Send your CV on WhatsApp and we will call you when a role in your field opens up.',
+    'jobs.emptyCta': 'Send your CV on WhatsApp',
+    'jobs.errorTitle': 'We could not load the jobs right now',
+    'jobs.errorBody': 'Either your connection dropped or the page is still loading. Try refreshing, and message us on WhatsApp if it keeps happening.',
+    'jobs.retry': 'Try again',
+    'jobs.ctaText': 'Looking for a job in Saudi Arabia? Get your CV past the tracking systems first, so your first step is the right one.',
+    'jobs.ctaBtn': 'Get a free CV check',
+    'foot.tag': 'ATS-friendly CV editing for the Gulf job market.',
+    'foot.service': 'Service',
+    'foot.contact': 'Contact',
+    'foot.legal': 'Legal',
+    'foot.wa': 'WhatsApp',
+    'foot.disclaimerShort': 'Marktex is an independent CV editing service, not a recruitment agency.',
+    'foot.disclaimer': 'Marktex is an independent CV editing service. We are not a recruitment agency, we do not submit applications in your name, and we do not promise an interview or a job offer.',
+    'foot.rights': '© 2026 Marktex. All rights reserved.'
+  };
+
+  var L = {
+    ar: {
+      countOne: 'وظيفة واحدة متاحة',
+      countMany: 'وظيفة متاحة',
+      added: 'أضيفت',
+      requirements: 'المتطلبات',
+      apply: 'طريقة التقديم',
+      applyBtn: 'قدّم على الوظيفة',
+      applyMail: 'ابعت على الإيميل',
+      loading: 'بنجيب الوظائف…',
+      city: 'المدينة',
+      company: 'الشركة'
+    },
+    en: {
+      countOne: '1 open job',
+      countMany: 'open jobs',
+      added: 'Added',
+      requirements: 'Requirements',
+      apply: 'How to apply',
+      applyBtn: 'Apply for this job',
+      applyMail: 'Email your CV',
+      loading: 'Loading jobs…',
+      city: 'City',
+      company: 'Company'
+    }
+  };
+
+  var state = { jobs: [], view: 'loading' };
+
+  /* ---------- helpers ---------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function txt(key) { return (L[lang] && L[lang][key]) || (L.ar[key] || ''); }
+  function field(job, base) {
+    var v = job[base];
+    if (lang === 'en') {
+      var en = job[base + 'En'] || job[base + '_en'];
+      if (en && String(en).trim()) v = en;
+    }
+    return v == null ? '' : String(v).trim();
+  }
+  function digits(s) { return String(s || '').replace(/[^\d]/g, ''); }
+  function waLink(text) {
+    var num = '';
+    try { if (typeof CONFIG !== 'undefined' && CONFIG.WHATSAPP) num = digits(CONFIG.WHATSAPP); } catch (e) {}
+    if (!num) num = '201154061706';
+    return 'https://wa.me/' + num + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function fmtDate(value) {
+    if (!value) return '';
+    var d = new Date(String(value).length <= 10 ? value + 'T00:00:00' : value);
+    if (isNaN(d.getTime())) return String(value);
+    try {
+      return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(d);
+    } catch (e) {
+      return String(value);
+    }
+  }
+  function looksLikeUrl(s) { return /^https?:\/\//i.test(s); }
+  function looksLikeMail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+  function reqLines(job) {
+    var raw = field(job, 'requirements');
+    if (!raw) return [];
+    return raw.split(/\r?\n|(?:^|\s)[•\-–]\s/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function sortJobs(list) {
+    return list.slice().sort(function (a, b) {
+      var da = String(a.added || a.date || '');
+      var db = String(b.added || b.date || '');
+      if (da !== db) return da < db ? 1 : -1;
+      return String(b.id || '').localeCompare(String(a.id || ''));
+    });
+  }
+
+  /* ---------- render ---------- */
+  function countText(n) {
+    if (lang === 'en') return n === 1 ? '1 open job' : (n + ' open jobs');
+    if (n === 1) return 'وظيفة واحدة متاحة';
+    if (n === 2) return 'وظيفتين متاحتين';
+    if (n >= 3 && n <= 10) return n + ' وظائف متاحة';
+    return n + ' وظيفة متاحة';
+  }
+
+  function renderCount() {
+    var n = state.jobs.length;
+    var box = $('#jobsCount');
+    if (!box) return;
+    if (state.view !== 'ready' || !n) { box.textContent = ''; return; }
+    box.textContent = countText(n);
+  }
+
+  function jobCard(job) {
+    var card = el('article', 'job-card');
+
+    var h3 = el('h3', null, field(job, 'title') || (lang === 'en' ? 'Untitled role' : 'وظيفة'));
+    var top = el('div', 'job-card__top');
+    top.appendChild(h3);
+    card.appendChild(top);
+
+    var meta = el('p', 'job-meta');
+    var company = field(job, 'company');
+    var city = field(job, 'city');
+    if (company) meta.appendChild(el('span', null, company));
+    if (company && city) meta.appendChild(el('span', 'dot', '·'));
+    if (city) meta.appendChild(el('span', null, city));
+    if (meta.childNodes.length) card.appendChild(meta);
+
+    var desc = field(job, 'description');
+    if (desc) {
+      desc.split(/\r?\n\r?\n|\r?\n/).filter(function (s) { return s.trim(); }).forEach(function (p) {
+        card.appendChild(el('p', 'job-desc', p.trim()));
+      });
+    }
+
+    var reqs = reqLines(job);
+    if (reqs.length) {
+      var block = el('div', 'job-block');
+      block.appendChild(el('h4', null, txt('requirements')));
+      var ul = el('ul', 'job-reqs');
+      reqs.forEach(function (r) { ul.appendChild(el('li', null, r)); });
+      block.appendChild(ul);
+      card.appendChild(block);
+    }
+
+    var apply = field(job, 'apply');
+    var applyBlock = el('div', 'job-block');
+    applyBlock.appendChild(el('h4', null, txt('apply')));
+    if (apply) {
+      if (looksLikeUrl(apply)) {
+        var a = el('a', 'job-apply', txt('applyBtn'));
+        a.href = apply;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        applyBlock.appendChild(a);
+      } else if (looksLikeMail(apply)) {
+        var m = el('a', 'job-apply', txt('applyMail'));
+        m.href = 'mailto:' + apply;
+        applyBlock.appendChild(m);
+      } else {
+        var plain = el('p', 'job-desc');
+        plain.textContent = apply;
+        applyBlock.appendChild(plain);
+      }
+    } else {
+      var none = el('p', 'job-desc');
+      none.textContent = lang === 'en' ? 'Contact us on WhatsApp to apply.' : 'كلمنا على واتساب للتقديم.';
+      applyBlock.appendChild(none);
+    }
+    card.appendChild(applyBlock);
+
+    var foot = el('div', 'job-foot');
+    foot.appendChild(el('p', 'job-date', field(job, 'added') ? (txt('added') + ' ' + fmtDate(field(job, 'added'))) : ''));
+    var wa = el('a', 'job-apply job-apply--plain', lang === 'en' ? 'Ask about this job' : 'استفسر عن الوظيفة');
+    wa.href = waLink((lang === 'en' ? 'Hi Marktex, I have a question about the job: ' : 'مرحبا ماركتكس، عندي سؤال عن وظيفة: ') + (field(job, 'title') || ''));
+    wa.target = '_blank';
+    wa.rel = 'noopener noreferrer';
+    foot.appendChild(wa);
+    card.appendChild(foot);
+
+    return card;
+  }
+
+  function render() {
+    var list = $('#jobsList');
+    var empty = $('#jobsEmpty');
+    var err = $('#jobsError');
+    var skel = $('#jobsSkeleton');
+    if (!list) return;
+
+    list.textContent = '';
+    skel.hidden = state.view !== 'loading';
+    empty.hidden = state.view !== 'empty';
+    err.hidden = state.view !== 'error';
+
+    if (state.view === 'ready') {
+      state.jobs.forEach(function (job) { list.appendChild(jobCard(job)); });
+    }
+    renderCount();
+  }
+
+  /* ---------- data ---------- */
+  function normalise(data) {
+    var raw = Array.isArray(data) ? data : (data && Array.isArray(data.jobs) ? data.jobs : []);
+    return raw.filter(function (j) { return j && typeof j === 'object' && (j.title || j.titleEn); });
+  }
+
+  function load() {
+    state.view = 'loading';
+    render();
+    var url = 'data/jobs.json?v=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404) return [];
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        state.jobs = sortJobs(normalise(data));
+        state.view = state.jobs.length ? 'ready' : 'empty';
+        render();
+      })
+      .catch(function () {
+        state.view = 'error';
+        render();
+      });
+  }
+
+  /* ---------- language ---------- */
+  function applyLang(next, first) {
+    lang = next === 'en' ? 'en' : 'ar';
+    var html = document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (node) {
+      var key = node.getAttribute('data-i18n');
+      if (!node.hasAttribute('data-ar')) node.setAttribute('data-ar', node.textContent);
+      var base = node.getAttribute('data-ar');
+      node.textContent = (lang === 'en' && EN[key]) ? EN[key] : base;
+    });
+
+    document.title = lang === 'en' ? EN['meta.title'] : AR_TITLE;
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', lang === 'en' ? EN['meta.desc'] : AR_DESC);
+
+    try { localStorage.setItem(LS_LANG, lang); } catch (e) {}
+    syncLinks();
+    if (!first) render();
+  }
+
+  function syncLinks() {
+    var emptyWa = $('#emptyWa');
+    if (emptyWa) emptyWa.href = waLink(lang === 'ar' ? 'مرحبا ماركتكس، عايز أبعت سيرتي' : 'Hi Marktex, I would like to send my CV');
+    var footWa = $('#footWa');
+    if (footWa) { footWa.href = waLink(); footWa.target = '_blank'; footWa.rel = 'noopener noreferrer'; }
+  }
+
+  /* ---------- chrome ---------- */
+  var navToggle = $('#navToggle');
+  if (navToggle) navToggle.addEventListener('click', function () {
+    var open = document.body.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#nav a'), function (a) {
+    a.addEventListener('click', function () {
+      document.body.classList.remove('nav-open');
+      if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  var langToggle = $('#langToggle');
+  if (langToggle) langToggle.addEventListener('click', function () {
+    applyLang(lang === 'ar' ? 'en' : 'ar');
+  });
+  var retry = $('#retryBtn');
+  if (retry) retry.addEventListener('click', load);
+
+  var ctaWa = $('#ctaWa');
+  if (ctaWa) ctaWa.href = 'index.html#request';
+
+  applyLang(lang, true);
+  load();
+})();
+</script>
+</body>
+</html>
