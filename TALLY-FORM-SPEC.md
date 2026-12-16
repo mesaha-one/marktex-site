@@ -3,7 +3,7 @@
 الهدف: فورم واحد بيجمع كل حاجة محتاجها قبل ما تبدأ شغل، من غير سيرفر ولا كود.
 الوقت المتوقع: 5–10 دقايق على tally.so.
 
-> الخطة المجانية في Tally (اتأكدت من صفحة الأسعار في 11 ديسمبر 2026): فورمات وردود غير محدودة، رفع ملفات (حد 10 ميجا للملف الواحد على المجاني)، إشعارات إيميل لنفسك، ربط Google Sheets، 45+ لغة ودعم RTL. الترجمة التلقائية للفورم نفسه (نسخة لكل لغة بضغطة) ميزة Pro، فلو عايز نسخة عربية كاملة اعمله فورم تاني بالعربي.
+> الخطة المجانية في Tally: فورمات وردود غير محدودة، رفع ملفات (حد 10 ميجا للملف الواحد)، إشعارات إيميل لنفسك، ربط Google Sheets، 45+ لغة ودعم RTL. الترجمة التلقائية للفورم نفسه (نسخة لكل لغة بضغطة) ميزة Pro، فلو عايز نسخة عربية كاملة اعمله فورم تاني بالعربي.
 
 ---
 
@@ -32,7 +32,7 @@
 | 4 | Short answer | ✅ | Target role | الوظيفة اللي بتستهدفها | مثال في الوصف: Procurement Officer |
 | 5 | Multiple choice | ✅ | Applying in | بلد التقديم | Saudi Arabia / UAE / Qatar / Kuwait / Bahrain / Oman / Other |
 | 6 | Multiple choice | ✅ | CV language | لغة السيرة | English / Arabic / Both |
-| 7 | Multiple choice | ✅ | Package | الباقة | CV Rebuild — [CURRENCY] [PRICE_1] / CV + Target Role — [CURRENCY] [PRICE_2] / Gulf Job Pack — [CURRENCY] [PRICE_3] / Not sure yet — tell me what fits |
+| 7 | Multiple choice | ✅ | Package | الباقة | CV Rebuild / CV + Target Role / Gulf Job Pack / Not sure yet — tell me what fits |
 | 8 | File upload | ✅ | Upload your CV | ارفع سيرتك الذاتية | PDF / DOC / DOCX. اكتب في الوصف: "Max 10 MB. Any format is fine, even a photo of a printed CV." |
 | 9 | URL | ❌ | Job ad link | لينك إعلان الوظيفة | |
 | 10 | Long answer | ❌ | Or paste the job ad text | أو الصق نص إعلان الوظيفة | لو مفيش لينك |
