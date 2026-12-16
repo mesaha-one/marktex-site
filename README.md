@@ -27,8 +27,6 @@ marktex-site/
 | `LINKEDIN_URL` | لينك صفحة لينكدإن | `https://linkedin.com/company/...` |
 | `FORM_URL` | لينك فورم Tally بالعربي (Share → Copy link) | `https://tally.so/r/abc123` |
 | `FORM_URL_EN` | نسخة إنجليزية من الفورم (اختياري) | `https://tally.so/r/def456` |
-| `PRICE_1` `PRICE_2` `PRICE_3` | الأسعار أرقام بس | `29` |
-| `CURRENCY` | العملة | `USD` |
 | `TURNAROUND` | مدة التسليم، **من غير** كلمة "خلال" | `1 day` / `يوم واحد` |
 | `REPLY_TIME` | مدة الرد، **من غير** كلمة "خلال" | `minutes of your request` |
 | `REVISIONS_1/2/3` | عدد التعديلات المجانية في كل باقة | `2` |
@@ -41,8 +39,6 @@ marktex-site/
 ### أسماء الباقات
 
 `PACKAGES` في `content.js` هو المصدر الوحيد لاسم الباقة: الاسم اللي بيظهر في كروت الباقات، وفي ملخص الطلب، وفي سطر "الباقة المطلوبة" جوه رسالة الواتساب. عدّل الاسم هناك وبس، ومتعدّلوش في `index.html` عشان الاسمين ميتعارضوش.
-
-السعر بيتضاف جنب الاسم في الرسالة لوحده أول ما تحط `PRICE_1/2/3` و `CURRENCY`.
 
 ### كارت السيفي في أول الصفحة (الهيرو)
 
@@ -68,11 +64,11 @@ marktex-site/
 
 النص العربي الأساسي جوه `index.html` (كل عنصر عليه `data-i18n="key"`). الترجمة الإنجليزية كلها في كائن `I18N_EN` في نفس `content.js`. عدّل العربي في `index.html`، والإنجليزي في `content.js`.
 
-## 2) الـ placeholders اللي محتاجة تعبئة (14)
+## 2) الـ placeholders اللي محتاجة تعبئة (10)
 
 **اتعبّت خلاص في المصدر** (مش محتاجة تتكتب تاني مع كل تحديث): `WHATSAPP` = `201154061706` · `REPLY_TIME` = `دقائق من إرسال الطلب` · `TURNAROUND` = `يوم واحد`.
 
-الباقي (14): `EMAIL` · `LINKEDIN_URL` · `FORM_URL` · `FORM_URL_EN` · `PRICE_1` · `PRICE_2` · `PRICE_3` · `CURRENCY` · `REVISIONS_1` · `REVISIONS_2` · `REVISIONS_3` · `CV_VERSIONS` · `COMPANY_LEGAL_NAME` · `DATA_POLICY`
+الباقي (10): `EMAIL` · `LINKEDIN_URL` · `FORM_URL` · `FORM_URL_EN` · `REVISIONS_1` · `REVISIONS_2` · `REVISIONS_3` · `CV_VERSIONS` · `COMPANY_LEGAL_NAME` · `DATA_POLICY`
 
 الموقع بيقولك كام واحد لسه فاضي: افتحه وشوف الشرائح الصفرا، أو دوّر في `index.html` على `[`.
 
@@ -100,7 +96,7 @@ marktex-site/
 - مفيش أي إحصائية أو شهادة عميل أو وعد "95% تجاوز ATS" في أي مكان. في قسم صريح "What we don't promise".
 
 **محتاج تأكيد من صاحب الشغل قبل النشر:**
-- الأسعار، مدة التسليم، عدد التعديلات، عدد النسخ.
+- مدة التسليم، عدد التعديلات، عدد النسخ.
 - رقم واتساب وإيميل الشركة، والاسم القانوني.
 - جملة سياسة الخصوصية (`DATA_POLICY`).
 - جملة "سير عملاء حقيقيين مش بنستخدمها في الإعلانات" — دي سياسة الشركة، لازم يتأكد إنها صح.
