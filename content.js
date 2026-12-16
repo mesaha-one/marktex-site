@@ -59,6 +59,7 @@ const I18N_EN = {
   "nav.service": "Service",
   "nav.how": "How it works",
   "nav.pricing": "Packages",
+  "nav.jobs": "Jobs",
   "nav.faq": "FAQ",
   "nav.cta": "Get a free CV check",
   "hero.badge": "ATS CV editing for Gulf job markets",
