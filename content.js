@@ -1,6 +1,6 @@
 /* =====================================================================
    MARKTEX — الملف ده هو المكان الوحيد اللي تعدّل فيه
-   كل رقم أو اسم أو سعر أو رقم تواصل في الموقع بيتقرأ من هنا.
+   كل رقم أو اسم أو رقم تواصل في الموقع بيتقرأ من هنا.
    أي خانة سايبها "" هتظهر في الموقع بشكل واضح [TOKEN] بلون أصفر
    عشان تفتكر إنها لسه محتاجة تعبئة. لما تحط القيمة، الشكل ده بيروح لوحده.
 
@@ -58,7 +58,7 @@ const I18N_EN = {
   "meta.desc": "Marktex rebuilds your CV in a clean, ATS-readable format and aligns it with the job you want. Arabic and English, Word and PDF, for Saudi Arabia and the UAE.",
   "nav.service": "Service",
   "nav.how": "How it works",
-  "nav.pricing": "Packages",
+  "nav.packages": "Packages",
   "nav.jobs": "Jobs",
   "nav.faq": "FAQ",
   "nav.cta": "Get a free CV check",
@@ -98,9 +98,8 @@ const I18N_EN = {
   "ba.after": "After",
   "ba.afterNote": "What the software reads: every section in place, the ad's keywords present.",
   "ba.disclaimer": "These samples are for illustration only. Real client CVs are never used in our marketing.",
-  "price.kicker": "Packages",
-  "price.title": "Pick the level of help you need.",
-  "price.lead": "Nothing is charged on this site: we agree the scope with you on WhatsApp first.",
+  "packages.kicker": "Packages",
+  "packages.title": "Pick the level of help you need.",
   "p1.desc": "One CV, rebuilt to be read by software.",
   "p1.f1": "Single-column, ATS-safe layout",
   "p1.f2": "Standard headings and date format",
@@ -108,7 +107,7 @@ const I18N_EN = {
   "p1.f4": "Free revisions: [REVISIONS_1]",
   "p1.f5": "Arabic or English",
   "p.cta": "Choose this package",
-  "price.rec": "Recommended",
+  "packages.rec": "Recommended",
   "p2.desc": "Rebuilt and aligned to the job you're going for.",
   "p2.f1": "Everything in CV Rebuild",
   "p2.f2": "Keywords aligned to one job ad",
@@ -121,7 +120,6 @@ const I18N_EN = {
   "p3.f3": "LinkedIn profile rewrite",
   "p3.f4": "Priority delivery",
   "p3.f5": "Free revisions: [REVISIONS_3]",
-  "price.note": "You confirm the scope on WhatsApp first, and payment is arranged there afterwards. This site never takes a payment.",
   "no.kicker": "Straight answer",
   "no.title": "What we don't promise",
   "no.1t": "Interviews or offers",
@@ -144,10 +142,8 @@ const I18N_EN = {
   "faq.a4": "[TURNAROUND] from the moment we have your CV and the job ad.",
   "faq.q5": "What do you need from me?",
   "faq.a5": "Your current CV in any format, the job ad or the role and country you're targeting, and a WhatsApp number. If you want your LinkedIn profile rewritten, send the link.",
-  "faq.q6": "How does payment work?",
-  "faq.a6": "We agree the scope on WhatsApp first, then arrange payment with you directly. Nothing is charged on this site and there is no card form here.",
-  "faq.q7": "Who sees my CV?",
-  "faq.a7": "Only the editor working on your file. [DATA_POLICY]",
+  "faq.q6": "Who sees my CV?",
+  "faq.a6": "Only the editor working on your file. [DATA_POLICY]",
   "req.kicker": "Request",
   "req.title": "Send your CV for a free check",
   "req.lead": "Fill in the request and we get everything we need: your details, your CV, the job ad and the package you want.",
@@ -191,7 +187,6 @@ const I18N_EN = {
   "req.hostedStep1": "Fill in the form and attach your CV file there.",
   "req.next2": "We confirm the scope with you.",
   "req.next3": "Delivery within [TURNAROUND] of confirming the request.",
-  "req.payNote": "Nothing is charged on this site. We agree the scope on WhatsApp, then you pay directly.",
   "req.ready": "Your message is ready",
   "req.readyLead": "Send it on WhatsApp or by email, then attach your CV file in the same place. Everything you typed is already in the message.",
   "req.sendWa": "Open WhatsApp",
